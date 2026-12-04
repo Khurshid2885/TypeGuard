@@ -1,0 +1,4 @@
+model,data,EER,EER_std
+Euclidean (own),CMU,0.171,0.094
+Manhattan (own),CMU,0.153,0.092
+Manhattan scaled (own),CMU,0.096,0.07
