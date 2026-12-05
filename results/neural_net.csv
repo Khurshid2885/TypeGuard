@@ -1,0 +1,4 @@
+model,data,EER,EER_std
+"Autoencoder NN (own, NumPy)",CMU,0.102,0.06
+"Autoencoder NN (own, NumPy)",own_latin,0.159,0.092
+"Autoencoder NN (own, NumPy)",own_cyrillic,0.162,0.098
