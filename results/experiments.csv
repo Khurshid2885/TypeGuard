@@ -1,0 +1,20 @@
+experiment,data,setting,EER,EER_std,note
+A data preparation,own_latin,basic (only typo/Backspace removed),0.153,0.125,"same 12 people for all variants, 358 tries"
+A data preparation,own_latin,full cleaning (our pipeline),0.171,0.131,"same 12 people for all variants, 348 tries"
+A data preparation,own_latin,full cleaning + drop 5 warm-up tries,0.108,0.12,"same 12 people for all variants, 288 tries"
+B NN bottleneck,own_latin,autoencoder 31-16-4-16-31,0.14,0.143,
+B NN bottleneck,own_latin,autoencoder 31-16-8-16-31,0.17,0.141,
+B NN bottleneck,own_latin,autoencoder 31-16-16-16-31,0.164,0.204,
+C data version,own_latin,first 10 participants,0.092,0.135,9 people
+C data version,own_latin,all participants,0.108,0.12,12 people
+A data preparation,own_cyrillic,basic (only typo/Backspace removed),0.14,0.091,"same 10 people for all variants, 199 tries"
+A data preparation,own_cyrillic,full cleaning (our pipeline),0.121,0.083,"same 10 people for all variants, 195 tries"
+A data preparation,own_cyrillic,full cleaning + drop 5 warm-up tries,0.052,0.066,"same 10 people for all variants, 145 tries"
+B NN bottleneck,own_cyrillic,autoencoder 31-16-4-16-31,0.058,0.077,
+B NN bottleneck,own_cyrillic,autoencoder 31-16-8-16-31,0.061,0.088,
+B NN bottleneck,own_cyrillic,autoencoder 31-16-16-16-31,0.083,0.108,
+C data version,own_cyrillic,first 10 participants,0.067,0.087,7 people
+C data version,own_cyrillic,all participants,0.052,0.066,10 people
+D demo limit,own_latin,limit = 1.2 x typical,,,"owners flagged 39%, impostors let in 6%"
+D demo limit,own_latin,limit = 1.5 x typical,,,"owners flagged 8%, impostors let in 21%"
+D demo limit,own_latin,limit = 2.0 x typical,,,"owners flagged 3%, impostors let in 41%"

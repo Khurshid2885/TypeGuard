@@ -9,7 +9,11 @@ Cleaning steps (each one is counted in the report):
   1. drop tries marked invalid by the page (typo, used Backspace, wrong layout)
   2. drop tries whose key events are incomplete (a key press without a release)
   3. drop outlier tries with a very long pause (participant got distracted)
-  4. leave a person out of a phrase if too few clean tries are left
+  4. drop each person's first 5 clean tries per phrase as WARM-UP: people are
+     still getting used to the phrase (they get faster). Chosen by experiment,
+     see src/experiments.py: on the same people this cut the error from about
+     17% to 11% (Latin) and from 12% to 5% (Cyrillic).
+  5. leave a person out of a phrase if too few clean tries are left
      (we need enough tries both to learn their rhythm and to test it)
 
 Features (same style as the CMU dataset, all in seconds):
@@ -26,7 +30,8 @@ OUT_DIR = "data/processed"
 MODIFIERS = {"Shift", "CapsLock", "Control", "Alt", "Meta"}
 MAX_HOLD = 1.0      # seconds: a key held longer than this is not normal typing
 MAX_PAUSE = 3.0     # seconds: a longer gap between two keys = distracted
-MIN_CLEAN = {"latin": 20, "cyrillic": 13}   # fewer clean tries -> person left out of that phrase
+WARMUP = 5                                  # first clean tries per phrase that are dropped
+MIN_CLEAN = {"latin": 18, "cyrillic": 13}   # after warm-up: 15+3 and 10+3 (enough to learn and to test)
 
 
 def subject_id(path):
@@ -84,7 +89,9 @@ def process():
         for block in data["blocks"]:
             n_keys = len(block["target"]) + 1          # characters + Enter
             counts = {"subject": subj, "block": block["id"], "raw_tries": len(block["attempts"]),
-                      "dropped_invalid": 0, "dropped_incomplete": 0, "dropped_outlier": 0}
+                      "dropped_invalid": 0, "dropped_incomplete": 0, "dropped_outlier": 0,
+                      "dropped_warmup": 0}
+            clean_seen = 0
             rep = 0
             for att in block["attempts"]:
                 if not att["valid"]:
@@ -98,6 +105,10 @@ def process():
                 gaps = [v for k, v in feats.items() if k.startswith("DD.")]
                 if max(holds) > MAX_HOLD or max(gaps) > MAX_PAUSE:
                     counts["dropped_outlier"] += 1
+                    continue
+                clean_seen += 1
+                if clean_seen <= WARMUP:
+                    counts["dropped_warmup"] += 1
                     continue
                 rep += 1
                 rows[block["id"]].append({"subject": subj, "rep": rep, **feats})

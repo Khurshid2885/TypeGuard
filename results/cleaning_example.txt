@@ -1,59 +1,58 @@
 BEFORE (raw events of one try by 8X5B53, time in ms):
-  up   'Backspace' t=66718.1
-  down '.'        t=68135.9
-  up   '.'        t=68206.3
-  down 't'        t=68872.2
-  up   't'        t=68944.3
-  down 'i'        t=69194.6
-  up   'i'        t=69277.1
-  down 'e'        t=69609.5
-  up   'e'        t=69675.7
-  down '5'        t=70495.7
-  up   '5'        t=70566.4
-  down 'Shift'    t=71495.0
-  down 'R'        t=71671.2
-  up   'R'        t=71738.9
-  up   'Shift'    t=71853.4
-  down 'o'        t=72079.7
-  up   'o'        t=72146.2
-  down 'a'        t=72222.7
-  up   'a'        t=72293.8
-  down 'n'        t=72380.3
-  up   'n'        t=72461.6
-  down 'l'        t=72899.7
-  up   'l'        t=72955.4
-  down 'Enter'    t=73103.4
-  up   'Enter'    t=73169.3
+  down '.'        t=99100.0
+  up   '.'        t=99156.2
+  down 't'        t=99645.1
+  up   't'        t=99711.3
+  down 'i'        t=99895.3
+  up   'i'        t=99956.1
+  down 'e'        t=100047.0
+  up   'e'        t=100098.3
+  down '5'        t=101268.1
+  up   '5'        t=101323.8
+  down 'Shift'    t=101544.0
+  down 'R'        t=101748.1
+  up   'R'        t=101808.7
+  up   'Shift'    t=101896.2
+  down 'o'        t=102054.4
+  up   'o'        t=102110.0
+  down 'a'        t=102187.0
+  up   'a'        t=102258.4
+  down 'n'        t=102310.0
+  up   'n'        t=102375.9
+  down 'l'        t=103420.0
+  up   'l'        t=103481.6
+  down 'Enter'    t=103756.3
+  up   'Enter'    t=103837.3
 
 AFTER (features in seconds):
-  H.period               0.0704
-  DD.period.t            0.7363
-  UD.period.t            0.6659
-  H.t                    0.0721
-  DD.t.i                 0.3224
-  UD.t.i                 0.2503
-  H.i                    0.0825
-  DD.i.e                 0.4149
-  UD.i.e                 0.3324
-  H.e                    0.0662
-  DD.e.five              0.8862
-  UD.e.five              0.8200
-  H.five                 0.0707
-  DD.five.Shift.r        1.1755
-  UD.five.Shift.r        1.1048
-  H.Shift.r              0.0677
-  DD.Shift.r.o           0.4085
-  UD.Shift.r.o           0.3408
-  H.o                    0.0665
-  DD.o.a                 0.1430
-  UD.o.a                 0.0765
-  H.a                    0.0711
-  DD.a.n                 0.1576
-  UD.a.n                 0.0865
-  H.n                    0.0813
-  DD.n.l                 0.5194
-  UD.n.l                 0.4381
-  H.l                    0.0557
-  DD.l.Return            0.2037
-  UD.l.Return            0.1480
-  H.Return               0.0659
+  H.period               0.0562
+  DD.period.t            0.5451
+  UD.period.t            0.4889
+  H.t                    0.0662
+  DD.t.i                 0.2502
+  UD.t.i                 0.1840
+  H.i                    0.0608
+  DD.i.e                 0.1517
+  UD.i.e                 0.0909
+  H.e                    0.0513
+  DD.e.five              1.2211
+  UD.e.five              1.1698
+  H.five                 0.0557
+  DD.five.Shift.r        0.4800
+  UD.five.Shift.r        0.4243
+  H.Shift.r              0.0606
+  DD.Shift.r.o           0.3063
+  UD.Shift.r.o           0.2457
+  H.o                    0.0556
+  DD.o.a                 0.1326
+  UD.o.a                 0.0770
+  H.a                    0.0714
+  DD.a.n                 0.1230
+  UD.a.n                 0.0516
+  H.n                    0.0659
+  DD.n.l                 1.1100
+  UD.n.l                 1.0441
+  H.l                    0.0616
+  DD.l.Return            0.3363
+  UD.l.Return            0.2747
+  H.Return               0.0810

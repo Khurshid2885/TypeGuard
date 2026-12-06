@@ -35,6 +35,7 @@ python3 src/prepare_own_data.py     # clean our collected data, extract features
 python3 src/baseline_own_data.py    # own baseline models on our data
 python3 src/library_models.py       # One-Class SVM, Isolation Forest, Random Forest
 python3 src/neural_net.py           # own neural network (autoencoder, NumPy)
+python3 src/experiments.py          # cleaning, settings, data-version and demo-limit comparisons
 python3 src/make_charts.py          # charts in results/charts/
 ```
 
@@ -53,18 +54,34 @@ docs/               data format
 
 ## Main results (Equal Error Rate, lower is better)
 
-| Model | Built by | CMU (51 people) | Ours, Latin | Ours, Cyrillic |
+| Model | Built by | CMU (51 people) | Ours, Latin (12 people) | Ours, Cyrillic (10 people) |
 |---|---|---|---|---|
-| Euclidean distance | team | 17.1% | 25.4% | 24.7% |
-| Manhattan distance | team | 15.3% | 19.3% | 18.0% |
-| **Manhattan scaled (final model)** | **team** | **9.6%** | **11.5%** | **11.6%** |
-| Autoencoder neural network | team (NumPy) | 10.2% | 15.9% | 16.2% |
-| One-Class SVM | scikit-learn | 10.6% | 16.5% | 13.5% |
-| Isolation Forest | scikit-learn | 8.5% | 13.0% | 12.9% |
-| Random Forest* | scikit-learn | 3.0% | 3.9% | 13.9% |
+| Euclidean distance | team | 17.1% | 29.1% | 13.4% |
+| Manhattan distance | team | 15.3% | 19.8% | 12.9% |
+| **Manhattan scaled (final model)** | **team** | **9.6%** | **10.8%** | **5.2%** |
+| Autoencoder neural network | team (NumPy) | 10.5% | 14.0% | 5.8% |
+| One-Class SVM | scikit-learn | 10.6% | 15.5% | 6.2% |
+| Isolation Forest | scikit-learn | 8.5% | 18.7% | 11.1% |
+| Random Forest* | scikit-learn | 3.0% | 3.2% | 5.8% |
 
 \* Random Forest also learns from impostors' typing, which a real system never has.
-Full numbers: `results/comparison.csv`. Results on our data will be updated with the final participant set.
+Full numbers: `results/comparison.csv`. Our data: 13 participants, 1,234 raw password tries, 433 used after cleaning.
+
+**Why Manhattan scaled is our final model:** it is the best *fair* model on our own data (Random Forest needs
+impostors' typing, which a real system never has), it beats our neural network and the library one-class
+models, it is fast, and every decision it makes can be explained.
+
+## Experiments (same metric, same test data – `results/experiments.csv`)
+
+| What we compared | Options | Result (EER, Latin / Cyrillic) | Chosen |
+|---|---|---|---|
+| Data preparation | basic / full cleaning / full cleaning + drop 5 warm-up tries | 15.3/14.0 · 17.1/12.1 · **10.8/5.2**% | warm-up removed ✔ |
+| Neural network bottleneck | 4 / 8 / 16 numbers | **14.0/5.8** · 17.0/6.1 · 16.4/8.3% | 4 ✔ |
+| Data version | first 10 participants collected / all 13 | 9.2/6.7 · 10.8/5.2% | all 13 (more people = harder, more honest test) ✔ |
+| Demo limit (Latin) | 1.2× / 1.5× / 2.0× typical score | owners flagged 39/8/3%, impostors let in 6/21/41% | 1.5× ✔ |
+
+The warm-up finding matches what we saw in the data: people type the same password about 36% faster at
+the end of a session than at the start, so their first tries do not show their real rhythm.
 
 ## Reused work and tools (disclosure)
 

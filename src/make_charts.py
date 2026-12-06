@@ -36,9 +36,11 @@ def chart_comparison():
     y = np.arange(len(t))
     h = 0.26
     fig, ax = plt.subplots(figsize=(11, 6.2))
+    n_lat = pd.read_csv("data/processed/own_latin.csv").subject.nunique()
+    n_cyr = pd.read_csv("data/processed/own_cyrillic.csv").subject.nunique()
     for i, (col, label, c) in enumerate([("CMU", "CMU benchmark (51 people)", BLUE),
-                                         ("own_latin", "Our data – Latin (10 people)", ORANGE),
-                                         ("own_cyrillic", "Our data – Cyrillic (9 people)", AQUA)]):
+                                         ("own_latin", f"Our data – Latin ({n_lat} people)", ORANGE),
+                                         ("own_cyrillic", f"Our data – Cyrillic ({n_cyr} people)", AQUA)]):
         vals = t[col].values * 100
         ax.barh(y + (1 - i) * h, vals, height=h - 0.03, color=c, label=label)
         for yy, v in zip(y + (1 - i) * h, vals):
@@ -137,6 +139,7 @@ def chart_cleaning():
              ("Typo / Backspace / wrong layout", -r.dropped_invalid.sum()),
              ("Missing key events", -r.dropped_incomplete.sum()),
              ("Long pause (distracted)", -r.dropped_outlier.sum()),
+             ("Warm-up (first 5 tries per phrase)", -r.dropped_warmup.sum()),
              ("Person with too few clean tries", -r.kept[~r.used].sum()),
              ("Used for training and testing", r.kept[r.used].sum())]
     fig, ax = plt.subplots(figsize=(11, 4.6))
@@ -156,9 +159,35 @@ def chart_cleaning():
     ax.set_xlabel("Number of password tries")
     ax.xaxis.grid(True, color=GRID)
     ax.set_axisbelow(True)
-    ax.set_title(f"Cleaning: {raw} raw tries → {steps[-1][1]} clean tries from {r.subject.nunique()} people",
+    ax.set_title(f"Cleaning: {raw} raw tries from {r.subject.nunique()} people → {steps[-1][1]} used",
                  loc="left", fontsize=15, color=INK, pad=14)
     save(fig, "4_data_cleaning.png")
+
+
+# 5) What our data preparation choices changed ------------------------------
+def chart_preparation():
+    e = pd.read_csv("results/experiments.csv")
+    a = e[e.experiment == "A data preparation"]
+    names = list(dict.fromkeys(a.setting))
+    short = ["Basic\n(typos removed)", "Full cleaning", "Full cleaning\n+ warm-up removed"]
+    x = np.arange(len(names))
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    for i, (block, c, lab) in enumerate([("own_latin", ORANGE, "Latin"), ("own_cyrillic", AQUA, "Cyrillic")]):
+        vals = [a[(a.data == block) & (a.setting == n)].EER.values[0] * 100 for n in names]
+        ax.bar(x + (i - 0.5) * 0.38, vals, width=0.36, color=c, label=lab)
+        for xx, v in zip(x + (i - 0.5) * 0.38, vals):
+            ax.text(xx, v + 0.3, f"{v:.1f}%", ha="center", fontsize=10, color=MUTED)
+    ax.set_xticks(x)
+    ax.set_xticklabels(short)
+    ax.set_ylabel("Equal Error Rate (%)")
+    ax.yaxis.grid(True, color=GRID)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False)
+    ax.set_title("Removing each person's warm-up tries cut the error by a third to a half",
+                 loc="left", fontsize=14, color=INK, pad=14)
+    fig.text(0.01, -0.03, "Model: Manhattan scaled (own). All three versions tested on the same people.",
+             fontsize=10, color=MUTED)
+    save(fig, "5_data_preparation.png")
 
 
 if __name__ == "__main__":
@@ -166,3 +195,4 @@ if __name__ == "__main__":
     chart_layouts()
     chart_speedup()
     chart_cleaning()
+    chart_preparation()

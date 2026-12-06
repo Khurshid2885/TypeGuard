@@ -1,8 +1,8 @@
 model,CMU,own_latin,own_cyrillic
-Euclidean (own),0.171,0.254,0.247
-Manhattan (own),0.153,0.193,0.18
-Manhattan scaled (own),0.096,0.115,0.116
-One-Class SVM (library),0.106,0.165,0.135
-Isolation Forest (library),0.085,0.13,0.129
-"Random Forest (library, sees impostors)",0.03,0.039,0.139
-"Autoencoder NN (own, NumPy)",0.102,0.159,0.162
+Euclidean (own),0.171,0.291,0.134
+Manhattan (own),0.153,0.198,0.129
+Manhattan scaled (own),0.096,0.108,0.052
+One-Class SVM (library),0.106,0.155,0.062
+Isolation Forest (library),0.085,0.187,0.111
+"Random Forest (library, sees impostors)",0.03,0.032,0.058
+"Autoencoder NN (own, NumPy)",0.105,0.14,0.058

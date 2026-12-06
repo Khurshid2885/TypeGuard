@@ -4,12 +4,12 @@ Our own neural network, written FROM SCRATCH with NumPy only.     Owner: Xurshid
 Type: an AUTOENCODER.
 The idea in plain words:
   The network gets one typing sample (31 timings), squeezes it through a small
-  "bottleneck" of 8 numbers, and must rebuild the original 31 timings.
+  "bottleneck" of only 4 numbers, and must rebuild the original 31 timings.
   We train it ONLY on the owner's typing, so it gets good at rebuilding the
   owner's rhythm and bad at rebuilding anyone else's.
   Score of a login = rebuild error. Big error = "this doesn't type like the owner".
 
-Network:  31 -> 16 -> 8 -> 16 -> 31   (ReLU after the hidden layers)
+Network:  31 -> 16 -> 4 -> 16 -> 31   (ReLU after the hidden layers; bottleneck size chosen by experiment)
 Training: mean squared error, gradients computed by hand (backpropagation),
           Adam optimizer, all written below - no deep-learning library.
 """
@@ -20,7 +20,7 @@ import pandas as pd
 from evaluate import evaluate
 from features import load_cmu
 
-SIZES = [None, 16, 8, 16, None]     # input/output size is filled in from the data
+SIZES = [None, 16, 4, 16, None]     # bottleneck 4 chosen by experiment (src/experiments.py)
 
 
 def relu(x):

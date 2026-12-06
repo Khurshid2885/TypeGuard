@@ -26,8 +26,8 @@ Then open **http://127.0.0.1:8000** in Chrome. Stop the server with `Ctrl + C`.
 - Model: our own **Manhattan scaled** detector (`src/baseline.py`), the best fair model in our comparison.
 - Features: the same 31-style timing features as in training (`src/prepare_own_data.py`).
 - Limit: 1.5 × the owner's typical difference score (chosen on our collected data:
-  about 17% of owner logins flagged and about 20% of impostors let in at this setting –
-  most impostors score 2–3× higher than the owner).
+  about 8% of owner logins flagged and about 21% of impostors let in at this setting –
+  see `src/experiments.py`).
 - After every accepted login the profile is updated with the new typing, because people
   get faster with practice (one of our findings).
 
