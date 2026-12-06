@@ -1,43 +1,34 @@
-# TypeGuard – Keystroke Biometrics Against Account Theft
+# TypeGuard demo app
 
-**Team 43 · ApeX_2** · Artificial Intelligence, Inha University in Tashkent, Fall 2026
+A login page that checks **who** is typing the password, not only **what** is typed.
 
-A stolen password gives an attacker full access to an account. TypeGuard adds an invisible
-second check: it learns the unique rhythm with which each person types their password
-(how long keys are held, the gaps between keys) and flags a login as suspicious when the
-rhythm does not match the owner – even if the password is correct.
-
-## Team
-
-| Member | ID | Part |
-|---|---|---|
-| Xolmirzayev Xurshid (lead) | U2310291 | Own neural network, model comparison, integration |
-| Valijonov Bahodirjon | U2310274 | Data cleaning, feature extraction, own baseline, CMU benchmark |
-| Yusupov Azizbek | U2310301 | Data-collection page, collecting data, library models, evaluation |
-| Valitov Azat | U2310275 | Demo application, README, report and presentation |
-
-## Project structure
+## Run it (from the project folder)
 
 ```
-collect/        data-collection page (open index.html in a browser)
-data/raw/       our collected typing files (one JSON per participant)
-data/cmu/       CMU Keystroke Dynamics dataset (DSL-StrongPasswordData.csv)
-docs/           data format and notes
+python3 -m pip install -r requirements.txt      # once
+python3 -m uvicorn app.server:app
 ```
+Windows: use `python` instead of `python3`.
 
-More folders (models, experiments, demo app) are added as the project grows.
+Then open **http://127.0.0.1:8000** in Chrome. Stop the server with `Ctrl + C`.
 
-## Collecting data
+## Demo script
 
-1. Open `collect/index.html` in Chrome, Safari or Edge (double-click it – no install needed).
-2. Give each participant an ID (P01, P02, …) and write down who is who on paper only.
-3. The participant types `.tie5Roanl` 30 times (English layout) and `лимон5Каша` 20 times (Russian layout).
-4. A file `typeguard_<ID>_<time>.json` downloads automatically. Move it into `data/raw/`.
+1. **Register:** choose a username and a password (6+ characters) and type it **15 times** at your normal speed, pressing Enter after each.
+   The first 3 tries are warm-up. The other 12 build your profile, which is saved to `app/profiles/<username>.json`.
+2. **Log in as the owner:** type the password once. You should get **"✓ Access granted"**.
+3. **Log in as an impostor:** tell someone else the password and let them type it. They should get
+   **"✗ Suspicious login – password is correct, but the typing rhythm does not match"**.
+4. A wrong password gives **"Wrong password"**. A Backspace clears the box and you type again.
 
-See `docs/data_format.md` for what is inside each file.
+## How it decides
 
-## Reused work and tools (disclosure)
+- Model: our own **Manhattan scaled** detector (`src/baseline.py`), the best fair model in our comparison.
+- Features: the same 31-style timing features as in training (`src/prepare_own_data.py`).
+- Limit: 1.5 × the owner's typical difference score (chosen on our collected data:
+  about 17% of owner logins flagged and about 20% of impostors let in at this setting –
+  most impostors score 2–3× higher than the owner).
+- After every accepted login the profile is updated with the new typing, because people
+  get faster with practice (one of our findings).
 
-- **CMU Keystroke Dynamics Benchmark Dataset** – Killourhy & Maxion (2009), Carnegie Mellon University. Used as a public benchmark.
-- **Libraries:** NumPy, pandas, scikit-learn, PyTorch, matplotlib, FastAPI.
-- **AI assistant:** Claude (Anthropic) was used to help write code and documentation. Every team member is responsible for and can explain their own part.
+`app/profiles/` is not uploaded to GitHub (it holds password hashes and personal typing data).
