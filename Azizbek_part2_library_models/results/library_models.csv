@@ -1,0 +1,10 @@
+model,data,EER,EER_std
+One-Class SVM (library),CMU,0.106,0.072
+Isolation Forest (library),CMU,0.085,0.066
+"Random Forest (library, sees impostors)",CMU,0.03,0.053
+One-Class SVM (library),own_latin,0.165,0.099
+Isolation Forest (library),own_latin,0.13,0.1
+"Random Forest (library, sees impostors)",own_latin,0.039,0.037
+One-Class SVM (library),own_cyrillic,0.135,0.059
+Isolation Forest (library),own_cyrillic,0.129,0.064
+"Random Forest (library, sees impostors)",own_cyrillic,0.139,0.148
