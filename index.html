@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeGuard – Demo</title>
+<style>
+  :root { --ink:#14202e; --muted:#5d6b7a; --line:#dde3ea; --bg:#f3f5f8; --brand:#1F4E79; --ok:#1e8e5a; --bad:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:22px 32px; }
+  header h1 { margin:0; font-size:26px; letter-spacing:.3px; }
+  header p { margin:4px 0 0; opacity:.85; font-size:15px; }
+  main { max-width:720px; margin:28px auto; padding:0 16px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .tab { flex:1; padding:12px; border:2px solid var(--line); border-radius:10px; background:#fff; font-size:16px; font-weight:600; cursor:pointer; color:var(--muted); }
+  .tab.on { border-color:var(--brand); color:var(--brand); }
+  .card { background:#fff; border-radius:14px; padding:26px 28px; box-shadow:0 4px 20px rgba(0,0,0,.06); }
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  input { width:100%; padding:12px 14px; font-size:20px; border:2px solid var(--line); border-radius:10px; outline:none; }
+  input:focus { border-color:var(--brand); }
+  .hint { color:var(--muted); font-size:14px; margin-top:6px; }
+  .bar { height:10px; background:#e7ecf2; border-radius:6px; overflow:hidden; margin:16px 0 6px; }
+  .bar div { height:100%; width:0; background:var(--brand); transition:width .2s; }
+  .msg { min-height:24px; margin-top:12px; font-weight:600; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  button { margin-top:16px; padding:11px 20px; font-size:15px; border:0; border-radius:10px; background:var(--brand); color:#fff; cursor:pointer; }
+  button.light { background:#e7ecf2; color:var(--ink); }
+  .result { margin-top:20px; border-radius:12px; padding:20px 22px; display:none; }
+  .result.granted { display:block; background:#e8f6ee; border:2px solid var(--ok); }
+  .result.suspicious { display:block; background:#fdecea; border:2px solid var(--bad); }
+  .result.info { display:block; background:#f1f4f8; border:2px solid var(--line); }
+  .result h2 { margin:0 0 6px; font-size:24px; }
+  .gauge { position:relative; height:18px; background:linear-gradient(90deg,#cfeedd 0%,#cfeedd 50%,#f7d4cf 50%,#f7d4cf 100%); border-radius:9px; margin:16px 0 6px; }
+  .gauge .limit { position:absolute; left:50%; top:-6px; bottom:-6px; width:3px; background:var(--ink); }
+  .gauge .dot { position:absolute; top:50%; width:18px; height:18px; border-radius:50%; background:var(--ink); transform:translate(-50%,-50%); border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.3); }
+  .gl { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
+  .users { margin-top:18px; color:var(--muted); font-size:14px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TypeGuard</h1>
+  <p>Your password + the way you type it. A stolen password alone is not enough.</p>
+</header>
+
+<main>
+  <div class="card hidden" id="no-server" style="margin-bottom:16px;border:2px solid var(--bad)">
+    <b>Open the app through the server, not as a file.</b><br>
+    In Terminal, inside the project folder, run <code>python3 -m uvicorn app.server:app</code>,
+    then open <b>http://127.0.0.1:8000</b> in Chrome.
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="t-login">Log in</button>
+    <button class="tab" id="t-reg">Register</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="card" id="p-login">
+    <label for="l-user">Username</label>
+    <input id="l-user" autocomplete="off" spellcheck="false">
+    <label for="l-pass">Password</label>
+    <input id="l-pass" type="password" autocomplete="off">
+    <div class="hint">Type at your normal speed and press <b>Enter</b>. A mistake? Press Backspace once and start again.</div>
+    <div class="msg" id="l-msg"></div>
+    <div class="result" id="l-res">
+      <h2 id="l-title"></h2>
+      <div id="l-text"></div>
+      <div id="l-gauge-wrap">
+        <div class="gauge"><div class="limit"></div><div class="dot" id="l-dot"></div></div>
+        <div class="gl"><span>matches the owner</span><span id="l-nums"></span><span>does not match</span></div>
+      </div>
+    </div>
+    <div class="users" id="users"></div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="card hidden" id="p-reg">
+    <label for="r-user">Choose a username</label>
+    <input id="r-user" autocomplete="off" spellcheck="false" placeholder="e.g. xurshid">
+    <label for="r-pass">Choose a password and type it <span id="r-need"></span> times</label>
+    <input id="r-pass" type="password" autocomplete="off">
+    <div class="hint">Use the same password every time, at your normal speed, then <b>Enter</b>.
+      The first few tries are warm-up. A mistake? Press Backspace once and that try starts again.</div>
+    <div class="bar"><div id="r-bar"></div></div>
+    <div class="hint" id="r-count"></div>
+    <div class="msg" id="r-msg"></div>
+    <button class="light" id="r-restart">Start again</button>
+  </div>
+</main>
+
+<script>
+{
+const ENROL_TRIES = 15;
+const $ = id => document.getElementById(id);
+
+// ---------- recording key timings (same as the data-collection page) ----------
+function recorder(input, onDone, onBackspace) {
+  let events = [], finishing = false;
+  const reset = () => { events = []; finishing = false; input.value = ""; };
+  const finish = () => {
+    if (!finishing) return;
+    const sample = { typed: input.value, events: events };
+    reset();
+    onDone(sample);
+  };
+  input.addEventListener("paste", e => e.preventDefault());
+  input.addEventListener("keydown", e => {
+    if (finishing) { e.preventDefault(); return; }
+    if (e.repeat) return;
+    if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); reset(); onBackspace(); return; }
+    events.push({ type: "down", key: e.key, code: e.code, t: performance.now() });
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (!input.value) { events = []; return; }
+      finishing = true;
+      setTimeout(finish, 400);                 // in case the Enter release is missed
+    }
+  });
+  input.addEventListener("keyup", e => {
+    events.push({ type: "up", key: e.key, code: e.code, t: performance.now() });
+    if (finishing && e.key === "Enter") finish();
+  });
+  return reset;
+}
+
+function setMsg(el, text, cls) { el.textContent = text; el.className = "msg " + (cls || ""); }
+
+const NO_SERVER = "The TypeGuard server is not running. Start it in Terminal with: python3 -m uvicorn app.server:app – then open http://127.0.0.1:8000 (not the file itself).";
+async function post(url, body) {
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return await r.json();
+  } catch (e) {
+    return { ok: false, status: "no_server", message: NO_SERVER };
+  }
+}
+
+// ---------- tabs ----------
+function show(tab) {
+  $("t-login").classList.toggle("on", tab === "login");
+  $("t-reg").classList.toggle("on", tab === "reg");
+  $("p-login").classList.toggle("hidden", tab !== "login");
+  $("p-reg").classList.toggle("hidden", tab !== "reg");
+  (tab === "login" ? $("l-user") : $("r-user")).focus();
+  if (tab === "login") loadUsers();
+}
+$("t-login").onclick = () => show("login");
+$("t-reg").onclick = () => show("reg");
+
+async function loadUsers() {
+  try {
+    const list = await (await fetch("/api/users")).json();
+    $("users").textContent = list.length ? "Registered users: " + list.join(", ") : "No users yet – register first.";
+  } catch (e) { $("users").textContent = ""; }
+}
+
+// ---------- register ----------
+let samples = [];
+$("r-need").textContent = ENROL_TRIES;
+function regProgress() {
+  $("r-count").textContent = samples.length + " / " + ENROL_TRIES + " tries";
+  $("r-bar").style.width = (100 * samples.length / ENROL_TRIES) + "%";
+}
+const resetReg = recorder($("r-pass"), async sample => {
+  if (samples.length && sample.typed !== samples[0].typed) {
+    setMsg($("r-msg"), "That was not the same password – not counted, type it again.", "bad"); return;
+  }
+  if (!samples.length && sample.typed.length < 6) {
+    setMsg($("r-msg"), "Please use at least 6 characters.", "bad"); return;
+  }
+  samples.push(sample);
+  regProgress();
+  setMsg($("r-msg"), "✓ " + samples.length + " done", "ok");
+  if (samples.length === ENROL_TRIES) {
+    setMsg($("r-msg"), "Learning your typing rhythm…", "");
+    const r = await post("/api/enrol", { username: $("r-user").value, samples: samples });
+    setMsg($("r-msg"), r.message, r.ok ? "ok" : "bad");
+    samples = []; regProgress();
+    if (r.ok) { $("l-user").value = $("r-user").value; setTimeout(() => show("login"), 1500); }
+  }
+}, () => setMsg($("r-msg"), "Mistake – the box was cleared, type that one again from the start.", "bad"));
+$("r-restart").onclick = () => { samples = []; resetReg(); regProgress(); setMsg($("r-msg"), ""); $("r-pass").focus(); };
+regProgress();
+
+// ---------- login ----------
+recorder($("l-pass"), async sample => {
+  setMsg($("l-msg"), "");
+  const r = await post("/api/login", { username: $("l-user").value, sample: sample });
+  const box = $("l-res");
+  box.className = "result " + (r.status === "granted" ? "granted" : r.status === "suspicious" ? "suspicious" : "info");
+  $("l-title").textContent = r.status === "granted" ? "✓ Access granted" : r.status === "suspicious" ? "✗ Suspicious login" : "Login failed";
+  $("l-text").textContent = r.message;
+  const hasScore = typeof r.score === "number";
+  $("l-gauge-wrap").style.display = hasScore ? "block" : "none";
+  if (hasScore) {
+    const pos = Math.min(98, Math.max(2, 50 * r.score / r.limit));   // the limit sits in the middle
+    $("l-dot").style.left = pos + "%";
+    $("l-nums").textContent = "difference " + r.score + " · limit " + r.limit;
+  }
+}, () => setMsg($("l-msg"), "Mistake – the box was cleared, type the password again.", "bad"));
+
+$("l-user").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("l-pass").focus(); } });
+$("r-user").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("r-pass").focus(); } });
+if (location.protocol === "file:") $("no-server").classList.remove("hidden");
+loadUsers();
+$("l-user").focus();
+}
+</script>
+</body>
+</html>
