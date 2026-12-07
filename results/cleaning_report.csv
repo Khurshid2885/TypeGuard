@@ -1,4 +1,6 @@
 subject,block,raw_tries,dropped_invalid,dropped_incomplete,dropped_outlier,dropped_warmup,kept,used
+78MMCT,latin,37,7,2,1,5,22,True
+78MMCT,cyrillic,25,5,0,0,5,15,True
 8X5B53,latin,45,15,0,0,5,25,True
 8X5B53,cyrillic,53,33,0,12,5,3,False
 DN5H7H,latin,77,47,0,5,5,20,True
@@ -7,6 +9,8 @@ ETGUJS,latin,74,44,1,8,5,16,False
 ETGUJS,cyrillic,38,18,0,4,5,11,False
 MAJUSG,latin,49,19,0,3,5,22,True
 MAJUSG,cyrillic,50,30,0,0,5,15,True
+P014,latin,65,35,0,0,5,25,True
+P014,cyrillic,28,8,0,7,5,8,False
 P01,latin,56,26,0,0,5,25,True
 P01,cyrillic,52,32,0,0,5,15,True
 P02,latin,46,16,0,1,5,24,True
@@ -21,6 +25,8 @@ P06,latin,39,9,2,0,5,23,True
 P06,cyrillic,36,16,3,0,5,12,False
 P07,latin,53,23,0,0,5,25,True
 P07,cyrillic,30,10,0,0,5,15,True
+P17,latin,46,16,0,0,5,25,True
+P17,cyrillic,27,7,0,0,5,15,True
 PB9MSJ,latin,50,20,0,1,5,24,True
 PB9MSJ,cyrillic,31,11,0,1,5,14,True
 X9LSPH,latin,63,33,0,0,5,25,True

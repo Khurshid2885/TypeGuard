@@ -54,18 +54,18 @@ docs/               data format
 
 ## Main results (Equal Error Rate, lower is better)
 
-| Model | Built by | CMU (51 people) | Ours, Latin (12 people) | Ours, Cyrillic (10 people) |
+| Model | Built by | CMU (51 people) | Ours, Latin (15 people) | Ours, Cyrillic (12 people) |
 |---|---|---|---|---|
-| Euclidean distance | team | 17.1% | 29.1% | 13.4% |
-| Manhattan distance | team | 15.3% | 19.8% | 12.9% |
-| **Manhattan scaled (final model)** | **team** | **9.6%** | **10.8%** | **5.2%** |
-| Autoencoder neural network | team (NumPy) | 10.5% | 14.0% | 5.8% |
-| One-Class SVM | scikit-learn | 10.6% | 15.5% | 6.2% |
-| Isolation Forest | scikit-learn | 8.5% | 18.7% | 11.1% |
-| Random Forest* | scikit-learn | 3.0% | 3.2% | 5.8% |
+| Euclidean distance | team | 17.1% | 30.6% | 17.6% |
+| Manhattan distance | team | 15.3% | 20.7% | 12.1% |
+| **Manhattan scaled (final model)** | **team** | **9.6%** | **11.0%** | **4.8%** |
+| Autoencoder neural network | team (NumPy) | 10.5% | 14.3% | 7.8% |
+| One-Class SVM | scikit-learn | 10.6% | 13.8% | 7.4% |
+| Isolation Forest | scikit-learn | 8.5% | 19.7% | 11.4% |
+| Random Forest* | scikit-learn | 3.0% | 3.0% | 4.9% |
 
 \* Random Forest also learns from impostors' typing, which a real system never has.
-Full numbers: `results/comparison.csv`. Our data: 13 participants, 1,234 raw password tries, 433 used after cleaning.
+Full numbers: `results/comparison.csv`. Our data: 16 participants, 1,462 raw password tries, 535 used after cleaning.
 
 **Why Manhattan scaled is our final model:** it is the best *fair* model on our own data (Random Forest needs
 impostors' typing, which a real system never has), it beats our neural network and the library one-class
@@ -75,12 +75,12 @@ models, it is fast, and every decision it makes can be explained.
 
 | What we compared | Options | Result (EER, Latin / Cyrillic) | Chosen |
 |---|---|---|---|
-| Data preparation | basic / full cleaning / full cleaning + drop 5 warm-up tries | 15.3/14.0 · 17.1/12.1 · **10.8/5.2**% | warm-up removed ✔ |
-| Neural network bottleneck | 4 / 8 / 16 numbers | **14.0/5.8** · 17.0/6.1 · 16.4/8.3% | 4 ✔ |
-| Data version | first 10 participants collected / all 13 | 9.2/6.7 · 10.8/5.2% | all 13 (more people = harder, more honest test) ✔ |
-| Demo limit (Latin) | 1.2× / 1.5× / 2.0× typical score | owners flagged 39/8/3%, impostors let in 6/21/41% | 1.5× ✔ |
+| Data preparation | basic / full cleaning / full cleaning + drop 5 warm-up tries | 16.0/13.8 · 17.3/12.1 · **11.0/4.8**% | warm-up removed ✔ |
+| Neural network bottleneck | 4 / 8 / 16 numbers | **14.3/7.8** · 16.8/7.4 · 16.0/8.7% | 4 (best on average) ✔ |
+| Data version | first 10 participants collected / all 16 | 9.2/6.7 · 11.0/4.8% | all 16 (more people = harder, more honest test) ✔ |
+| Demo limit (Latin) | 1.2× / 1.5× / 2.0× typical score | owners flagged 36/8/3%, impostors let in 6/21/44% | 1.5× ✔ |
 
-The warm-up finding matches what we saw in the data: people type the same password about 36% faster at
+The warm-up finding matches what we saw in the data: people type the same password about 37% faster at
 the end of a session than at the start, so their first tries do not show their real rhythm.
 
 ## Reused work and tools (disclosure)

@@ -1,7 +1,7 @@
 model,data,EER,EER_std
-Euclidean (own),own_latin,0.291,0.191
-Manhattan (own),own_latin,0.198,0.174
-Manhattan scaled (own),own_latin,0.108,0.12
-Euclidean (own),own_cyrillic,0.134,0.083
-Manhattan (own),own_cyrillic,0.129,0.107
-Manhattan scaled (own),own_cyrillic,0.052,0.066
+Euclidean (own),own_latin,0.306,0.177
+Manhattan (own),own_latin,0.207,0.17
+Manhattan scaled (own),own_latin,0.11,0.114
+Euclidean (own),own_cyrillic,0.176,0.12
+Manhattan (own),own_cyrillic,0.121,0.096
+Manhattan scaled (own),own_cyrillic,0.048,0.071
